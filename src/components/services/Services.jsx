@@ -7,7 +7,7 @@ const Services = () => {
       id: 1,
       icon: FiCode,
       title: "Frontend Development",
-      description: "Responsive React interfaces with React Router for navigation, Redux Toolkit or Zustand for state, and Tailwind CSS for layout.",
+      description: "Responsive React interfaces with React Router for navigation, Redux Toolkit or Zustand for state, Tailwind CSS for layout, and TypeScript where it fits.",
       color: "from-blue-500 to-cyan-500"
     },
     {

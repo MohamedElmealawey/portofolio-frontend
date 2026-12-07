@@ -72,6 +72,12 @@ const Resume = () => {
           );
         })}
       </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-teal-200 bg-teal-50/40 px-3 py-2">
+        <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-teal-700">Also familiar with</span>
+        <span className="px-2 py-0.5 rounded-md bg-white border border-teal-200 text-slate-700 text-[10px] sm:text-xs font-medium">TypeScript</span>
+        <span className="text-[10px] sm:text-xs text-slate-500">studied, no production project yet</span>
+      </div>
       </div>
 
       {/* Right Column - Categories & Stats */}
