@@ -4,25 +4,25 @@ import { FiCode, FiCpu, FiDatabase, FiLayout, FiServer, FiTrendingUp, FiDownload
 const Resume = () => {
   
   const skills = [
-    { name: 'Html', level: 97, icon: FiCode },
-    { name: 'Css', level: 98, icon: FiLayout },
-    { name: 'JavaScript', level: 92, icon: FiCode },
-    { name: 'React', level: 95, icon: FiLayout },
-    { name: 'Node.js', level: 92, icon: FiServer },
-    { name: 'MongoDB', level: 90, icon: FiDatabase },
-    { name: 'TypeScript', level: 94, icon: FiCode },
-    { name: 'Express.js', level: 88, icon: FiServer },
-    { name: 'Postman', level: 96, icon: FiServer },
-    { name: 'Tailwind CSS', level: 85, icon: FiLayout },
-    { name: 'Redux', level: 87, icon: FiCpu },
-    { name: 'Git/GitHub', level: 88, icon: FiCode },
+    { name: 'HTML5', level: 92, icon: FiCode },
+    { name: 'CSS3', level: 90, icon: FiLayout },
+    { name: 'JavaScript', level: 88, icon: FiCode },
+    { name: 'React', level: 90, icon: FiLayout },
+    { name: 'Redux Toolkit', level: 82, icon: FiCpu },
+    { name: 'Zustand', level: 80, icon: FiCpu },
+    { name: 'Node.js', level: 85, icon: FiServer },
+    { name: 'Express.js', level: 85, icon: FiServer },
+    { name: 'MongoDB', level: 82, icon: FiDatabase },
+    { name: 'Tailwind CSS', level: 88, icon: FiLayout },
+    { name: 'Git/GitHub', level: 85, icon: FiCode },
+    { name: 'Postman', level: 88, icon: FiServer },
   ];
 
   const skillCategories = [
-    { name: 'Frontend', color: 'from-blue-500 to-cyan-500', value: 92 },
-    { name: 'Backend', color: 'from-teal-500 to-emerald-500', value: 88 },
-    { name: 'Database', color: 'from-orange-500 to-amber-500', value: 90 },
-    { name: 'DevOps', color: 'from-purple-500 to-pink-500', value: 82 },
+    { name: 'Frontend', color: 'from-blue-500 to-cyan-500', value: 90 },
+    { name: 'Backend', color: 'from-teal-500 to-emerald-500', value: 85 },
+    { name: 'Database', color: 'from-orange-500 to-amber-500', value: 82 },
+    { name: 'Tooling & Deployment', color: 'from-purple-500 to-pink-500', value: 85 },
   ];
 
   return (
@@ -109,16 +109,16 @@ const Resume = () => {
             <div className="text-[10px] sm:text-xs text-slate-500">Years Exp</div>
           </div>
           <div className="bg-slate-50 rounded-xl p-2 sm:p-3 text-center border border-slate-100">
-            <div className="text-xl sm:text-2xl font-bold text-teal-700">20+</div>
+            <div className="text-xl sm:text-2xl font-bold text-teal-700">7</div>
             <div className="text-[10px] sm:text-xs text-slate-500">Projects</div>
           </div>
           <div className="bg-slate-50 rounded-xl p-2 sm:p-3 text-center border border-slate-100">
-            <div className="text-xl sm:text-2xl font-bold text-teal-700">5+</div>
-            <div className="text-[10px] sm:text-xs text-slate-500">Clients</div>
+            <div className="text-xl sm:text-2xl font-bold text-teal-700">35</div>
+            <div className="text-[10px] sm:text-xs text-slate-500">Public Repos</div>
           </div>
           <div className="bg-slate-50 rounded-xl p-2 sm:p-3 text-center border border-slate-100">
-            <div className="text-xl sm:text-2xl font-bold text-teal-700">100%</div>
-            <div className="text-[10px] sm:text-xs text-slate-500">Satisfaction</div>
+            <div className="text-xl sm:text-2xl font-bold text-teal-700">2025</div>
+            <div className="text-[10px] sm:text-xs text-slate-500">B.Sc. Graduate</div>
           </div>
         </div>
       </div>

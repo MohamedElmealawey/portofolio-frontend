@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { FiGithub, FiLinkedin, FiTwitter, FiCodepen, FiArrowRight, FiDownload, FiFacebook, FiX } from 'react-icons/fi';
 import Me from "../../assets/potofolio.png";
 import Shapes from './Shapes';
-import cv from "../../assets/Mohamed_Awad_FullStack.pdf";
+
+const CV_URL = '/Mohamed-Awad-CV.pdf';
+
 const Home = () => {
   const [showCVModal, setShowCVModal] = useState(false);
   
@@ -14,8 +16,7 @@ const Home = () => {
 
 
   const handleDownload = () => {
-    // Direct download link for Google Drive
-    window.open(`https://drive.google.com/file/d/1eVguoLGSd73yDQJeGqrjnuom3XpZrpj-/view?usp=sharing`, '_blank');
+    window.open(CV_URL, '_blank');
   };
 
   const openCVModal = () => {
@@ -56,18 +57,17 @@ const Home = () => {
           </div>
 
           {/* Iframe Container */}
-          <div className="pt-16 h-full">
+          <div className="pt-16 pb-9 h-full">
             <iframe
-              src={`https://drive.google.com/file/d/1eVguoLGSd73yDQJeGqrjnuom3XpZrpj-/preview`}
+              src={CV_URL}
               title="CV Viewer"
               className="w-full h-full border-0"
-              allow="autoplay"
             />
           </div>
 
           {/* Footer */}
           <div className="absolute bottom-0 left-0 right-0 bg-gray-50 p-2 text-center text-xs text-gray-500 border-t border-gray-200">
-            <p>PDF hosted on Google Drive • Last updated: March 2026</p>
+            <p>PDF hosted on this site • Updated December 2026</p>
           </div>
         </div>
       </div>
@@ -92,13 +92,13 @@ const Home = () => {
             {/* Greeting badge */}
             <div className="inline-flex items-center gap-2 bg-white shadow-md rounded-full px-3 py-1.5 sm:px-4 sm:py-2 mb-4 sm:mb-6">
               <span className="w-2 h-2 bg-teal-500 rounded-full animate-pulse"></span>
-              <span className="text-xs sm:text-sm font-medium text-slate-600">AVAILABLE FOR FREELANCE</span>
+              <span className="text-xs sm:text-sm font-medium text-slate-600">OPEN TO JUNIOR FRONTEND ROLES</span>
             </div>
             
             {/* Name */}
             <h1 className="name text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-800 mb-2 sm:mb-3">
               <span className="title text-teal-600 text-2xl sm:text-3xl md:text-4xl lg:text-5xl mt-1 sm:mt-2">Dev / </span>
-              Mohammed
+              Mohamed
               <span className="title block text-slate-800 text-2xl sm:text-3xl md:text-4xl lg:text-5xl mt-1 sm:mt-2">Elmealawey</span>
             </h1>
             
@@ -111,8 +111,9 @@ const Home = () => {
             
             {/* Description */}
             <p className="desc text-sm sm:text-base text-slate-600 leading-relaxed mb-6 sm:mb-8 max-w-xl">
-              Crafting robust web applications with modern technologies. 
-              Turning complex problems into elegant, user-friendly solutions.
+              I build responsive React apps and the MERN back ends behind them:
+              storefronts, blogs and real-time chat. Based in Cairo, open to a
+              junior frontend role.
             </p>
             
             {/* CTA Buttons */}
@@ -142,12 +143,12 @@ const Home = () => {
                 <span className="text-xs sm:text-sm text-slate-500">YEARS</span>
               </div>
               <div>
-                <span className="block text-2xl sm:text-3xl font-bold text-teal-600">15+</span>
+                <span className="block text-2xl sm:text-3xl font-bold text-teal-600">7</span>
                 <span className="text-xs sm:text-sm text-slate-500">PROJECTS</span>
               </div>
               <div>
-                <span className="block text-2xl sm:text-3xl font-bold text-teal-600">10+</span>
-                <span className="text-xs sm:text-sm text-slate-500">CLIENTS</span>
+                <span className="block text-2xl sm:text-3xl font-bold text-teal-600">35</span>
+                <span className="text-xs sm:text-sm text-slate-500">REPOS</span>
               </div>
             </div>
             
@@ -188,7 +189,7 @@ const Home = () => {
                 {/* Image */}
                 <img 
                   src={Me} 
-                  alt="Mohammed Awaad Elmealawey" 
+                  alt="Mohamed Awad Elmealawey" 
                   className="w-full h-auto max-h-[350px] sm:max-h-[400px] lg:max-h-[450px] object-cover transform transition-all duration-700 group-hover:scale-105"
                 />
                 

@@ -53,7 +53,7 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: FiMail, label: 'EMAIL', value: 'mohamedawadaliawad96@gmail.com', href: 'mailto:mohammed.awaad@email.com' },
+    { icon: FiMail, label: 'EMAIL', value: 'mohamedawadaliawad96@gmail.com', href: 'mailto:mohamedawadaliawad96@gmail.com' },
     { icon: FiPhone, label: 'PHONE', value: '+20 128 408 0103', href: 'tel:+201284080103' },
     { icon: FiMapPin, label: 'LOCATION', value: 'Cairo, Egypt', href: 'https://www.google.com/maps/place/Cairo,+Cairo+Governorate/@30.0596113,31.1760624,12z/data=!3m1!4b1!4m6!3m5!1s0x14583fa60b21beeb:0x79dfb296e8423bba!8m2!3d30.0444196!4d31.2357116!16zL20vMDF3MnY?entry=ttu&g_ep=EgoyMDI2MDUxNy4wIKXMDSoASAFQAw%3D%3D' }
   ];

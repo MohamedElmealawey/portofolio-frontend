@@ -7,42 +7,42 @@ const Services = () => {
       id: 1,
       icon: FiCode,
       title: "Frontend Development",
-      description: "Building responsive and interactive user interfaces with React, Next.js, and modern CSS frameworks.",
+      description: "Responsive React interfaces with React Router for navigation, Redux Toolkit or Zustand for state, and Tailwind CSS for layout.",
       color: "from-blue-500 to-cyan-500"
     },
     {
       id: 2,
       icon: FiServer,
       title: "Backend Development",
-      description: "Creating scalable server-side applications with Node.js, Express, and RESTful APIs.",
+      description: "Node.js and Express REST APIs with JWT authentication, file uploads, and Socket.IO when the app needs to update in real time.",
       color: "from-teal-500 to-green-500"
     },
     {
       id: 3,
       icon: FiDatabase,
       title: "Database Design",
-      description: "Designing efficient database schemas with MongoDB, PostgreSQL, and Firebase.",
+      description: "MongoDB data models with Mongoose, from user accounts and posts to orders and addresses.",
       color: "from-purple-500 to-pink-500"
     },
     {
       id: 4,
       icon: FiLayout,
       title: "UI/UX Implementation",
-      description: "Translating designs into pixel-perfect, accessible web applications.",
+      description: "Turning designs into accessible components, with the loading, empty and error states handled.",
       color: "from-orange-500 to-red-500"
     },
     {
       id: 5,
       icon: FiSmartphone,
       title: "Responsive Design",
-      description: "Ensuring seamless experiences across all devices and screen sizes.",
+      description: "Layouts that hold up from a small phone to a wide desktop, tested in the browser.",
       color: "from-indigo-500 to-purple-500"
     },
     {
       id: 6,
       icon: FiCloud,
-      title: "Cloud Deployment",
-      description: "Deploying and managing applications on AWS, Vercel, and Netlify.",
+      title: "Deployment",
+      description: "Shipping React apps on Vercel and static sites on GitHub Pages, with Vite builds and environment configuration.",
       color: "from-amber-500 to-orange-500"
     }
   ];

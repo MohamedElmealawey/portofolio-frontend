@@ -1,5 +1,4 @@
-import axios from 'axios';
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { 
   FiExternalLink, FiArrowLeft, FiCalendar, FiTag, FiCode, 
   FiCpu, FiStar, FiX, FiLoader, FiClock, FiInfo, FiGithub, 
@@ -7,17 +6,14 @@ import {
   FiChevronRight, FiImage 
 } from 'react-icons/fi';
 import { Link, useParams } from 'react-router-dom';
-import { PortfolioContext } from '../context/PortfolioContext';
+import { projects } from '../data/projects';
 
 const ProjectDetailPage = ({ onClose }) => {
-  const [item, setItem] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { id } = useParams();
+  const item = useMemo(() => projects.find((entry) => entry._id === id) || null, [id]);
   const [selectedImage, setSelectedImage] = useState(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const { id } = useParams();
-  const { BACKEND_URL } = useContext(PortfolioContext);
   const [activeTab, setActiveTab] = useState('overview');
 
   const tabs = [
@@ -38,26 +34,6 @@ const ProjectDetailPage = ({ onClose }) => {
     }
     return [];
   };
-
-  const getWorkData = async () => {
-    try {
-      setLoading(true);
-      const response = await axios.get(`${BACKEND_URL}/api/work/workDetails/${id}`);
-      setItem(response.data.work);
-      setError(null);
-    } catch (error) {
-      console.error('Error fetching work data:', error);
-      setError(error.response?.data?.message || 'Failed to load project details');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (id && BACKEND_URL) {
-      getWorkData();
-    }
-  }, [id, BACKEND_URL]);
 
   // Format date function
   const formatDate = (dateString) => {
@@ -158,37 +134,6 @@ const ProjectDetailPage = ({ onClose }) => {
     setCurrentSlide(0);
     setIsAutoPlaying(true);
   }, [item]);
-
-  // Loading state
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-teal-50/30">
-        <div className="text-center">
-          <FiLoader className="animate-spin text-4xl text-teal-600 mx-auto mb-4" />
-          <p className="text-slate-600">Loading project details...</p>
-        </div>
-      </div>
-    );
-  }
-
-  // Error state
-  if (error) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-teal-50/30">
-        <div className="text-center max-w-md mx-auto p-6 bg-white rounded-2xl border border-red-100 shadow-lg">
-          <div className="text-red-500 text-6xl mb-4">⚠️</div>
-          <h2 className="text-xl font-semibold text-slate-800 mb-2">Error Loading Project</h2>
-          <p className="text-slate-600 mb-4">{error}</p>
-          <Link 
-            to="/"
-            className="inline-block px-6 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors"
-          >
-            Back to Projects
-          </Link>
-        </div>
-      </div>
-    );
-  }
 
   // If no item found
   if (!item) {

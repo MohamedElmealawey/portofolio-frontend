@@ -1,30 +1,14 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { FiExternalLink, FiArrowLeft, FiArrowRight } from 'react-icons/fi';
-import axios from 'axios';
 import { FiCode } from 'react-icons/fi';
-import { PortfolioContext } from '../../context/PortfolioContext';
+import { projects } from '../../data/projects';
 
 const Portfolio = () => {
-  const [items, setItems] = useState([]);
-  const [allItems, setAllItems] = useState([]);
+  const [items, setItems] = useState(projects);
+  const [allItems] = useState(projects);
   const [activeFilter, setActiveFilter] = useState('all');
-  const {BACKEND_URL}  = useContext(PortfolioContext);
   const [currPage, setCurrPage] = useState(1);
-  const itemsPerPage = 6;
-
-  const getWorkData = async () => {
-    try {
-      const response = await axios.get(`${BACKEND_URL}/api/work/getall`);
-      setItems(response.data.allWork);
-      setAllItems(response.data.allWork);
-    } catch (error) {
-      console.error('Error fetching work data:', error);
-    }
-  };
-
-  useEffect(() => {
-    getWorkData();
-  }, [BACKEND_URL]);
+  const itemsPerPage = 9;
 
   const filterItem = (category) => {
     setActiveFilter(category);
