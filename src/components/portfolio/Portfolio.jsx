@@ -1,72 +1,79 @@
 import React, { useContext, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FiExternalLink, FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 import axios from 'axios';
-import { FiCode } from 'react-icons/fi';
 import { PortfolioContext } from '../../context/PortfolioContext';
 
+const filters = [
+  { value: 'all', label: 'ALL' },
+  { value: 'fullstack', label: 'FULL STACK' },
+  { value: 'frontend', label: 'FRONT END' },
+  { value: 'backend', label: 'BACK END' },
+];
+
+const itemsPerPage = 6;
+
+const pageButton =
+  'flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-30';
+
 const Portfolio = () => {
-  const [items, setItems] = useState([]);
+  const { BACKEND_URL } = useContext(PortfolioContext);
   const [allItems, setAllItems] = useState([]);
   const [activeFilter, setActiveFilter] = useState('all');
-  const {BACKEND_URL}  = useContext(PortfolioContext);
   const [currPage, setCurrPage] = useState(1);
-  const itemsPerPage = 6;
-
-  const getWorkData = async () => {
-    try {
-      const response = await axios.get(`${BACKEND_URL}/api/work/getall`);
-      setItems(response.data.allWork);
-      setAllItems(response.data.allWork);
-    } catch (error) {
-      console.error('Error fetching work data:', error);
-    }
-  };
+  const [status, setStatus] = useState('loading');
 
   useEffect(() => {
+    const getWorkData = async () => {
+      setStatus('loading');
+      try {
+        const response = await axios.get(`${BACKEND_URL}/api/work/getall`);
+        setAllItems(response.data.allWork || []);
+        setStatus('done');
+      } catch (error) {
+        console.error('Error fetching work data:', error);
+        setStatus('error');
+      }
+    };
     getWorkData();
   }, [BACKEND_URL]);
+
+  const items = activeFilter === 'all' ? allItems : allItems.filter((item) => item.category === activeFilter);
+  const totalPages = Math.ceil(items.length / itemsPerPage);
+  const pageItems = items.slice((currPage - 1) * itemsPerPage, currPage * itemsPerPage);
 
   const filterItem = (category) => {
     setActiveFilter(category);
     setCurrPage(1);
-    if (category === 'all') {
-      setItems(allItems);
-    } else {
-      const updatedItems = allItems.filter((ele) => ele.category === category);
-      setItems(updatedItems);
-    }
   };
 
-  const getPaginationProducts = () => {
-    const startIndex = (currPage - 1) * itemsPerPage;
-    const endIndex = startIndex + itemsPerPage;
-    return items?.slice(startIndex, endIndex);
-  };
-  
-  const totalPages = Math.ceil(items?.length / itemsPerPage);
-
-  const filters = [
-    { value: 'all', label: 'ALL' },
-    { value: 'fullstack', label: 'FULL STACK' },
-    { value: 'frontend', label: 'FRONT END' },
-    { value: 'backend', label: 'BACK END' }
-  ];
+  const message =
+    status === 'loading' ? 'Loading projects...'
+    : status === 'error' ? "Couldn't load projects. Please try again later."
+    : items.length === 0 ? 'No projects in this category yet.'
+    : null;
 
   return (
-    <section className=" flex items-center py-10  bg-white" id="portfolio">
-      <div className="container-custom w-full">
-        <h2 className="section-title">RECENT PROJECTS</h2>
+    <section id="portfolio" className="relative overflow-hidden bg-slate-950 px-5 py-24 sm:px-8">
+      <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-teal-500/15 blur-[120px]" />
 
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center  gap-3 mb-2">
+      <div className="relative mx-auto max-w-6xl">
+        <div className="mb-10 text-center">
+          <span className="text-xs font-semibold uppercase tracking-[0.35em] text-teal-400">Portfolio</span>
+          <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">RECENT PROJECTS</h2>
+          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-teal-400 to-indigo-400" />
+        </div>
+
+        <div className="mb-10 flex flex-wrap justify-center gap-3">
           {filters.map((filter) => (
             <button
               key={filter.value}
+              type="button"
               onClick={() => filterItem(filter.value)}
-              className={`px-6 py-3 text-sm font-semibold tracking-wider rounded-full transition-all duration-300 ${
+              className={`cursor-pointer rounded-full border px-5 py-2.5 text-xs font-semibold tracking-wider transition ${
                 activeFilter === filter.value
-                  ? 'bg-teal-600 text-white shadow-lg shadow-teal-600/30'
-                  : 'bg-slate-100 text-slate-600 hover:bg-teal-100 hover:text-teal-600'
+                  ? 'border-teal-400 bg-teal-400 text-slate-950 shadow-lg shadow-teal-500/25'
+                  : 'border-white/10 bg-white/5 text-slate-300 hover:border-teal-400/50 hover:text-teal-300'
               }`}
             >
               {filter.label}
@@ -74,94 +81,57 @@ const Portfolio = () => {
           ))}
         </div>
 
-        {/* Work Items Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 overflow-y-auto custom-scrollbar p-4">
-          {getPaginationProducts()?.map((ele) => (
-          <div 
-          key={ele._id} 
-          className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
-          >
-          <div className="relative overflow-hidden h-72">
-          {/* Background Image */}
-          <img 
-            src={`${ele.images[0].url}`} 
-            alt={ele.title} 
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-          />
-
-          {/* Dark Overlay */}
-          <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-          {/* Centered Content */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 scale-90 group-hover:scale-100">
-            {/* Icon */}
-            <div className="w-16 h-16 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center mb-4 border border-white/20">
-              <FiCode className="text-3xl text-white" />
-            </div>
-            
-            {/* Title */}
-            <h3 className="text-xl font-bold text-white text-center mb-2">
-              {ele.title}
-            </h3>
-            
-            {/* Category */}
-            <span className="text-teal-300 text-sm font-medium mb-4">
-              {ele.category}
-            </span>
-            
-            {/* View Button */}
-            <a 
-              href={`/projectDetails/${ele._id}`} 
-              rel="noopener noreferrer" 
-              className="bg-white text-teal-600 px-6 py-2 rounded-full text-sm font-semibold hover:bg-teal-50 transition-all duration-300 flex items-center gap-2 group/btn"
-            >
-              <span>View Project</span>
-              <FiExternalLink className="group-hover/btn:translate-x-1 transition-transform" />
-            </a>
+        {message ? (
+          <p className="py-16 text-center text-slate-400">{message}</p>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {pageItems.map((item) => (
+              <article
+                key={item._id}
+                className="group relative h-72 overflow-hidden rounded-3xl border border-white/10 bg-slate-900 transition duration-300 hover:-translate-y-2 hover:border-teal-400/50"
+              >
+                <img
+                  src={item.images?.[0]?.url}
+                  alt={item.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                  <div className="min-w-0">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-teal-300">{item.category}</span>
+                    <h3 className="mt-1 truncate text-lg font-bold text-white">{item.title}</h3>
+                  </div>
+                  {/* the link covers the whole card, so it works on touch screens */}
+                  <Link
+                    to={`/projectDetails/${item._id}`}
+                    aria-label={`View ${item.title}`}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition after:absolute after:inset-0 group-hover:bg-teal-400 group-hover:text-slate-950"
+                  >
+                    <FiExternalLink />
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
-          </div>
-          </div>
-          ))}
-        </div>
+        )}
 
-        {/* Pagination */}
         {totalPages > 1 && (
-          <div className="flex justify-center items-center gap-3 mt-3">
-            <button
-              disabled={currPage === 1}
-              onClick={() => setCurrPage((prev) => prev - 1)}
-              className={`w-10 h-10 flex items-center justify-center rounded-full transition-all duration-300 ${
-                currPage === 1
-                  ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                  : 'bg-teal-600 text-white hover:bg-teal-700 hover:scale-110'
-              }`}
-            >
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" aria-label="Previous page" disabled={currPage === 1} onClick={() => setCurrPage((p) => p - 1)} className={`${pageButton} text-white hover:border-teal-400`}>
               <FiArrowLeft />
             </button>
-            
-            {Array.from({ length: totalPages }, (_, index) => (
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
               <button
-                key={index + 1}
-                onClick={() => setCurrPage(index + 1)}
-                className={`w-10 h-10 rounded-full font-semibold transition-all duration-300 ${
-                  currPage === index + 1
-                    ? 'bg-teal-600 text-white scale-110 shadow-lg shadow-teal-600/30'
-                    : 'bg-slate-100 text-slate-600 hover:bg-teal-100 hover:text-teal-600'
-                }`}
+                key={page}
+                type="button"
+                onClick={() => setCurrPage(page)}
+                className={`${pageButton} ${currPage === page ? 'bg-teal-400 text-slate-950' : 'bg-white/5 text-slate-300 hover:text-teal-300'}`}
               >
-                {index + 1}
+                {page}
               </button>
             ))}
-            
-            <button
-              disabled={currPage === totalPages}
-              onClick={() => setCurrPage((prev) => prev + 1)}
-              className={`w-10 h-10 flex items-center justify-center rounded-full transition-all duration-300 ${
-                currPage === totalPages
-                  ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                  : 'bg-teal-600 text-white hover:bg-teal-700 hover:scale-110'
-              }`}
-            >
+            <button type="button" aria-label="Next page" disabled={currPage === totalPages} onClick={() => setCurrPage((p) => p + 1)} className={`${pageButton} text-white hover:border-teal-400`}>
               <FiArrowRight />
             </button>
           </div>

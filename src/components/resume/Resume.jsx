@@ -1,129 +1,104 @@
 import React from 'react';
-import { FiCode, FiCpu, FiDatabase, FiLayout, FiServer, FiTrendingUp, FiDownload } from 'react-icons/fi';
+import { FiCode, FiCpu, FiDatabase, FiLayout, FiServer, FiTrendingUp } from 'react-icons/fi';
+
+const skills = [
+  { name: 'Html', level: 97, icon: FiCode },
+  { name: 'Css', level: 98, icon: FiLayout },
+  { name: 'JavaScript', level: 92, icon: FiCode },
+  { name: 'React', level: 95, icon: FiLayout },
+  { name: 'Node.js', level: 92, icon: FiServer },
+  { name: 'MongoDB', level: 90, icon: FiDatabase },
+  { name: 'TypeScript', level: 94, icon: FiCode },
+  { name: 'Express.js', level: 88, icon: FiServer },
+  { name: 'Postman', level: 96, icon: FiServer },
+  { name: 'Tailwind CSS', level: 85, icon: FiLayout },
+  { name: 'Redux', level: 87, icon: FiCpu },
+  { name: 'Git/GitHub', level: 88, icon: FiCode },
+];
+
+const skillCategories = [
+  { name: 'Frontend', color: 'from-blue-500 to-cyan-500', value: 92 },
+  { name: 'Backend', color: 'from-teal-500 to-emerald-500', value: 88 },
+  { name: 'Database', color: 'from-orange-500 to-amber-500', value: 90 },
+];
+
+const stats = [
+  { value: '1+', label: 'Years Exp' },
+  { value: '20+', label: 'Projects' },
+  { value: '5+', label: 'Clients' },
+  { value: '100%', label: 'Satisfaction' },
+];
+
+const card = 'rounded-3xl border border-white/10 bg-white/5 p-5 sm:p-7 backdrop-blur';
+const heading = 'mb-5 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-teal-300';
 
 const Resume = () => {
-  
-  const skills = [
-    { name: 'Html', level: 97, icon: FiCode },
-    { name: 'Css', level: 98, icon: FiLayout },
-    { name: 'JavaScript', level: 92, icon: FiCode },
-    { name: 'React', level: 95, icon: FiLayout },
-    { name: 'Node.js', level: 92, icon: FiServer },
-    { name: 'MongoDB', level: 90, icon: FiDatabase },
-    { name: 'TypeScript', level: 94, icon: FiCode },
-    { name: 'Express.js', level: 88, icon: FiServer },
-    { name: 'Postman', level: 96, icon: FiServer },
-    { name: 'Tailwind CSS', level: 85, icon: FiLayout },
-    { name: 'Redux', level: 87, icon: FiCpu },
-    { name: 'Git/GitHub', level: 88, icon: FiCode },
-  ];
-
-  const skillCategories = [
-    { name: 'Frontend', color: 'from-blue-500 to-cyan-500', value: 92 },
-    { name: 'Backend', color: 'from-teal-500 to-emerald-500', value: 88 },
-    { name: 'Database', color: 'from-orange-500 to-amber-500', value: 90 },
-    { name: 'DevOps', color: 'from-purple-500 to-pink-500', value: 82 },
-  ];
-
   return (
-    <section className="mt-10 flex items-center justify-center bg-slate-50" id="resume">
-      <div className="w-full h-full max-w-7xl mx-auto p-4 flex flex-col">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-white border border-teal-100 rounded-xl shadow-sm">
-              <FiTrendingUp className="text-teal-600 text-xl" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold text-slate-800">Technical Expertise</h2>
-              <p className="text-sm text-slate-500">MERN Stack Specialist</p>
-            </div>
-          </div>
+    <section id="resume" className="relative overflow-hidden bg-slate-950 px-5 py-24 sm:px-8">
+      <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-indigo-500/15 blur-[120px]" />
+
+      <div className="relative mx-auto max-w-6xl">
+        <div className="mb-14 text-center">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.35em] text-teal-400">
+            <FiTrendingUp /> MERN Stack Specialist
+          </span>
+          <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Technical Expertise</h2>
+          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-teal-400 to-indigo-400" />
         </div>
 
-        {/* Main Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      {/* Left Column - Skills Grid */}
-      <div className="skills col-span-1 lg:col-span-7 bg-white rounded-2xl border border-teal-100 shadow-lg p-4 sm:p-5 overflow-y-auto">
-      <h3 className="text-slate-800 font-semibold mb-4 flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider text-teal-700">
-        <FiCode className="text-teal-600 text-sm sm:text-base" />
-        Core Competencies
-      </h3>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
-        {skills.map((skill, index) => {
-          const Icon = skill.icon;
-          return (
-            <div key={index} className="bg-slate-50 hover:bg-teal-50 rounded-xl p-2 sm:p-3 transition-all duration-300 border border-slate-100">
-              <div className="flex items-center gap-2 mb-2">
-                <Icon className="text-teal-600 text-xs sm:text-sm" />
-                <span className="text-slate-700 text-xs sm:text-sm font-medium truncate">{skill.name}</span>
-              </div>
-              <div className="relative h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                <div 
-                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-teal-500 to-teal-600 rounded-full"
-                  style={{ width: `${skill.level}%` }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/20"></div>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className={`${card} lg:col-span-7`}>
+            <h3 className={heading}>
+              <FiCode /> Core Competencies
+            </h3>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {skills.map(({ name, level, icon: Icon }) => (
+                <div key={name} className="rounded-2xl border border-white/10 bg-slate-900/60 p-3 transition hover:-translate-y-0.5 hover:border-teal-400/50">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
+                      <Icon className="text-teal-400" />
+                      {name}
+                    </span>
+                    <span className="text-xs text-teal-300">{level}%</span>
+                  </div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                    <div className="h-full rounded-full bg-gradient-to-r from-teal-400 to-cyan-400" style={{ width: `${level}%` }} />
+                  </div>
                 </div>
-              </div>
-              <span className="text-teal-600 text-[10px] sm:text-xs mt-1 block text-right">{skill.level}%</span>
+              ))}
             </div>
-          );
-        })}
-      </div>
-      </div>
+          </div>
 
-      {/* Right Column - Categories & Stats */}
-      <div className="col-span-1 lg:col-span-5 flex flex-col gap-3 sm:gap-4">
-      {/* Category Performance */}
-      <div className="bg-white rounded-2xl border border-teal-100 shadow-lg p-4 sm:p-5">
-        <h3 className="text-slate-800 font-semibold mb-3 sm:mb-4 flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider text-teal-700">
-          <FiCpu className="text-teal-600 text-sm sm:text-base" />
-          Stack Performance
-        </h3>
-        
-        <div className="space-y-2 sm:space-y-3">
-          {skillCategories.map((cat, index) => (
-            <div key={index}>
-              <div className="flex justify-between text-[10px] sm:text-xs mb-1">
-                <span className="text-slate-600 truncate">{cat.name}</span>
-                <span className="text-teal-600 font-medium ml-2">{cat.value}%</span>
-              </div>
-              <div className="h-1.5 sm:h-2 bg-slate-100 rounded-full overflow-hidden">
-                <div 
-                  className={`h-full rounded-full bg-gradient-to-r ${cat.color}`}
-                  style={{ width: `${cat.value}%` }}
-                ></div>
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <div className={card}>
+              <h3 className={heading}>
+                <FiCpu /> Stack Performance
+              </h3>
+              <div className="space-y-4">
+                {skillCategories.map((cat) => (
+                  <div key={cat.name}>
+                    <div className="mb-2 flex justify-between text-sm">
+                      <span className="text-slate-300">{cat.name}</span>
+                      <span className="font-medium text-teal-300">{cat.value}%</span>
+                    </div>
+                    <div className="h-2 overflow-hidden rounded-full bg-white/10">
+                      <div className={`h-full rounded-full bg-gradient-to-r ${cat.color}`} style={{ width: `${cat.value}%` }} />
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
-      </div>
 
-      {/* Quick Stats */}
-      <div className="bg-white rounded-2xl border border-teal-100 shadow-lg p-4 sm:p-5 flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2 sm:gap-3">
-          <div className="bg-slate-50 rounded-xl p-2 sm:p-3 text-center border border-slate-100">
-            <div className="text-xl sm:text-2xl font-bold text-teal-700">1+</div>
-            <div className="text-[10px] sm:text-xs text-slate-500">Years Exp</div>
-          </div>
-          <div className="bg-slate-50 rounded-xl p-2 sm:p-3 text-center border border-slate-100">
-            <div className="text-xl sm:text-2xl font-bold text-teal-700">20+</div>
-            <div className="text-[10px] sm:text-xs text-slate-500">Projects</div>
-          </div>
-          <div className="bg-slate-50 rounded-xl p-2 sm:p-3 text-center border border-slate-100">
-            <div className="text-xl sm:text-2xl font-bold text-teal-700">5+</div>
-            <div className="text-[10px] sm:text-xs text-slate-500">Clients</div>
-          </div>
-          <div className="bg-slate-50 rounded-xl p-2 sm:p-3 text-center border border-slate-100">
-            <div className="text-xl sm:text-2xl font-bold text-teal-700">100%</div>
-            <div className="text-[10px] sm:text-xs text-slate-500">Satisfaction</div>
+            <div className="grid flex-1 grid-cols-2 gap-4">
+              {stats.map((stat) => (
+                <div key={stat.label} className={`${card} flex flex-col items-center justify-center text-center`}>
+                  <span className="text-3xl font-extrabold text-white">{stat.value}</span>
+                  <span className="mt-1 text-xs uppercase tracking-wider text-slate-400">{stat.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-      </div>
-      </div>
       </div>
     </section>
   );

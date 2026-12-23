@@ -1,211 +1,148 @@
-import { useState } from 'react';
-import { FiGithub, FiLinkedin, FiArrowRight, FiDownload, FiFacebook, FiX } from 'react-icons/fi';
+import { useEffect, useState } from 'react';
+import { FiGithub, FiLinkedin, FiArrowRight, FiDownload, FiFacebook, FiX, FiEye } from 'react-icons/fi';
 import Me from "../../assets/potofolio.png";
-const Home = () => {
-  const [showCVModal, setShowCVModal] = useState(false);
-  
-  const socialLinks = [
-    { icon: FiGithub, href: 'https://github.com/MohamedElmealawey', label: 'GitHub', color: 'hover:bg-gray-800' },
-    { icon: FiLinkedin, href: 'https://www.linkedin.com/in/mohamedelmealawey', label: 'LinkedIn', color: 'hover:bg-blue-600' },
-    { icon: FiFacebook, href: 'https://www.facebook.com/mohamed.awad.212132', label: 'Facebook', color: 'hover:bg-sky-500' },
-  ];
 
+const CV_ID = '1CuFMW27Tl8WDaHmcGhPehPyEBmKOWgU4';
 
-  const handleDownload = () => {
-    window.open(`https://drive.google.com/file/d/1eVguoLGSd73yDQJeGqrjnuom3XpZrpj-/view?usp=sharing`, '_blank');
-  };
+const socialLinks = [
+  { icon: FiGithub, href: 'https://github.com/MohamedElmealawey', label: 'GitHub' },
+  { icon: FiLinkedin, href: 'https://www.linkedin.com/in/mohamedelmealawey', label: 'LinkedIn' },
+  { icon: FiFacebook, href: 'https://www.facebook.com/mohamed.awad.212132', label: 'Facebook' },
+];
 
-  const openCVModal = () => {
-    setShowCVModal(true);
-  };
+const stats = [
+  { value: '1+', label: 'Years' },
+  { value: '15+', label: 'Projects' },
+  { value: '20+', label: 'Repo' },
+];
 
-  const closeCVModal = () => {
-    setShowCVModal(false);
-  };
-
-  const CVModal = () => {
-    return (
-      <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
-        <div className="relative w-full max-w-6xl h-[90vh] bg-white rounded-2xl overflow-hidden shadow-2xl">
-          <div className="absolute top-0 left-0 right-0 bg-gradient-to-r from-teal-600 to-teal-700 p-4 z-10">
-            <div className="flex justify-between items-center">
-              <h3 className="text-white font-semibold text-lg flex items-center gap-2">
-                <span>📄</span>
-                My CV
-              </h3>
-              <div className="flex gap-3">
-                <button
-                  onClick={handleDownload}
-                  className="flex items-center gap-2 px-3 py-1.5 bg-white/20 hover:bg-white/30 text-white rounded-lg transition-all text-sm"
-                >
-                  <FiDownload size={16} />
-                  Download
-                </button>
-                <button
-                  onClick={closeCVModal}
-                  className="p-1.5 text-white hover:bg-white/20 rounded-lg transition-colors"
-                >
-                  <FiX size={20} />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-16 h-full">
-            <iframe
-              src={`https://drive.google.com/file/d/1eVguoLGSd73yDQJeGqrjnuom3XpZrpj-/preview`}
-              title="CV Viewer"
-              className="w-full h-full border-0"
-              allow="autoplay"
-            />
-          </div>
-
-          <div className="absolute bottom-0 left-0 right-0 bg-gray-50 p-2 text-center text-xs text-gray-500 border-t border-gray-200">
-            <p>PDF hosted on Google Drive • Last updated: March 2026</p>
-          </div>
-        </div>
-      </div>
-    );
-  };
+const CVModal = ({ onClose }) => {
+  useEffect(() => {
+    const handleKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [onClose]);
 
   return (
-    <section className="relative h-screen flex items-center bg-gradient-to-br from-slate-50 via-white to-teal-50" id="home">
-      
-      {showCVModal && <CVModal />}
-      
-      <div className="container-custom w-full relative z-10 mt-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 md:grids-col-1 gap-8 lg:gap-12 items-center">
-          
-          <div className="left_side animate-slideInLeft px-4 sm:px-6 lg:px-0">
-            <div className="inline-flex items-center gap-2 bg-white shadow-md rounded-full px-3 py-1.5 sm:px-4 sm:py-2 mb-4 sm:mb-6">
-              <span className="w-2 h-2 bg-teal-500 rounded-full animate-pulse"></span>
-              <span className="text-xs sm:text-sm font-medium text-slate-600">AVAILABLE FOR FREELANCE</span>
-            </div>
-
-            <h1 className="name text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-800 mb-2 sm:mb-3">
-              <span className="title text-teal-600 text-2xl sm:text-3xl md:text-4xl lg:text-5xl mt-1 sm:mt-2">Dev / </span>
-              Mohammed
-              <span className="title block text-slate-800 text-2xl sm:text-3xl md:text-4xl lg:text-5xl mt-1 sm:mt-2">Elmealawey</span>
-            </h1>
-            
-            <div className="mb-4 sm:mb-6">
-              <span className="job text-lg sm:text-xl md:text-2xl text-slate-600 font-light">
-                MERN-STACK <span className="text-teal-600 font-semibold">DEVELOPER</span>
-              </span>
-            </div>
-            
-            <p className="desc text-sm sm:text-base text-slate-600 leading-relaxed mb-6 sm:mb-8 max-w-xl">
-              Crafting robust web applications with modern technologies. 
-              Turning complex problems into elegant, user-friendly solutions.
-            </p>
-            
-            <div className="flex flex-wrap gap-3 sm:gap-4 mb-6 sm:mb-8">
-              <a 
-                href="#contact" 
-                className="group btn-primary rounded-full text-sm sm:text-base px-4 sm:px-5 py-3 sm:py-3"
-              >
-                <span className="flex items-center gap-2">
-                  HIRE ME
-                  <FiArrowRight className="group-hover:translate-x-1 transition-transform duration-300" />
-                </span>
-              </a>
-              
-              <a 
-                href="#portfolio" 
-                className="group btn-outline rounded-full text-sm sm:text-base px-4 sm:px-5 py-3 sm:py-3"
-              >
-                VIEW WORK
-              </a>
-            </div>
-            
-            <div className="grid grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-4 max-w-xs">
-              <div>
-                <span className="block text-2xl sm:text-3xl font-bold text-teal-600">1+</span>
-                <span className="text-xs sm:text-sm text-slate-500">YEARS</span>
-              </div>
-              <div>
-                <span className="block text-2xl sm:text-3xl font-bold text-teal-600">15+</span>
-                <span className="text-xs sm:text-sm text-slate-500">PROJECTS</span>
-              </div>
-              <div>
-                <span className="block text-2xl sm:text-3xl font-bold text-teal-600">10+</span>
-                <span className="text-xs sm:text-sm text-slate-500">CLIENTS</span>
-              </div>
-            </div>
-            
-            <div className="social_icons flex items-center gap-3 sm:gap-4">
-              <span className="text-xs sm:text-sm font-medium text-slate-500 tracking-wider">FOLLOW</span>
-              <div className="w-8 sm:w-12 h-px bg-teal-600"></div>
-              {socialLinks.map((social, index) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={index}
-                    href={social.href}
-                    aria-label={social.label}
-                    target='_blank'
-                    rel="noopener noreferrer"
-                    className={`group w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center bg-white rounded-full shadow-md text-slate-600 transition-all duration-300 ${social.color} hover:text-white hover:scale-110`}
-                  >
-                    <Icon className="text-sm sm:text-lg" />
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-          
-          <div className="right_side relative animate-slideInRight px-4 sm:px-6 lg:px-0">
-            <div className="relative group max-w-lg mx-auto">
-              <div className="absolute -top-3 -right-3 sm:-top-6 sm:-right-6 w-20 h-20 sm:w-32 sm:h-32 bg-teal-200 rounded-full blur-3xl opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
-              <div className="absolute -bottom-3 -left-3 sm:-bottom-6 sm:-left-6 w-24 h-24 sm:w-40 sm:h-40 bg-blue-200 rounded-full blur-3xl opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
-              
-              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl">
-                <div className="absolute inset-0 bg-gradient-to-tr from-teal-600/20 via-transparent to-transparent z-10"></div>
-                
-                <img 
-                  src={Me} 
-                  alt="Mohammed Awaad Elmealawey" 
-                  className="w-full h-auto max-h-[350px] sm:max-h-[400px] lg:max-h-[450px] object-cover transform transition-all duration-700 group-hover:scale-105"
-                />
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-teal-600/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              </div>
-              
-              <div className="absolute -right-2 sm:-right-4 top-1/2 transform -translate-y-1/2 bg-white rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-3 hidden lg:block animate-float">
-                <span className="block text-xl sm:text-2xl font-bold text-teal-600">1+</span>
-                <span className="text-xs text-slate-600">Years Exp</span>
-              </div>
-            </div>
-            
-            <div className="mt-4 sm:mt-6 text-center lg:hidden">
-              <button 
-                onClick={openCVModal}
-                className="inline-flex items-center gap-2 bg-white rounded-full shadow-md px-4 py-2 text-sm text-slate-700 hover:shadow-lg transition-shadow duration-300 cursor-pointer"
-              >
-                <FiDownload className="text-teal-600" />
-                <span>View CV</span>
-              </button>
-            </div>
-            
-            <button 
-              onClick={openCVModal}
-              className="absolute -bottom-4 sm:-bottom-6 left-1/2 transform -translate-x-1/2 bg-white rounded-full shadow-lg px-4 sm:px-6 py-2 sm:py-3 flex items-center gap-2 sm:gap-3 hover:shadow-xl transition-shadow duration-300 group cursor-pointer hidden lg:flex"
+    <div onClick={onClose} className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-3 sm:p-6 backdrop-blur-sm">
+      <div onClick={(e) => e.stopPropagation()} className="flex h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl">
+        <div className="flex items-center justify-between gap-3 px-4 py-3">
+          <h3 className="text-lg font-semibold text-white">My CV</h3>
+          <div className="flex items-center gap-2">
+            <a
+              href={`https://drive.google.com/uc?export=download&id=${CV_ID}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-lg bg-teal-400 px-3 py-1.5 text-sm font-semibold text-slate-950 transition hover:bg-teal-300"
             >
-              <FiDownload className="text-teal-600 group-hover:translate-y-1 transition-transform duration-300" />
-              <span className="text-xs sm:text-sm font-medium text-slate-700">View CV</span>
+              <FiDownload /> Download
+            </a>
+            <button type="button" onClick={onClose} aria-label="Close" className="cursor-pointer rounded-lg p-2 text-slate-300 transition hover:bg-white/10 hover:text-white">
+              <FiX size={20} />
             </button>
           </div>
         </div>
+        <iframe src={`https://drive.google.com/file/d/${CV_ID}/preview`} title="CV Viewer" className="w-full flex-1 border-0 bg-white" />
+        <p className="py-2 text-center text-xs text-slate-400">PDF hosted on Google Drive</p>
       </div>
-      
-      <a 
-        href="#services" 
-        className="scroll absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-1 sm:gap-2 text-slate-500 hover:text-teal-600 transition-colors duration-300 group"
-      >
-        <span className="text-xs font-medium tracking-widest uppercase hidden sm:block">Scroll</span>
-        <div className="w-5 h-8 sm:w-6 sm:h-10 border-2 border-current rounded-full flex justify-center">
-          <div className="w-1 h-1.5 sm:h-2 bg-current rounded-full mt-2 animate-bounce"></div>
+    </div>
+  );
+};
+
+const Home = () => {
+  const [showCVModal, setShowCVModal] = useState(false);
+
+  return (
+    <section id="home" className="relative flex min-h-dvh items-center overflow-hidden bg-slate-950 px-5 py-24 sm:px-8">
+      {showCVModal && <CVModal onClose={() => setShowCVModal(false)} />}
+
+      {/* background glow and grid */}
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:48px_48px]" />
+      <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-teal-500/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-indigo-500/20 blur-[120px]" />
+
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="order-2 text-center lg:order-1 lg:text-left">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-400/10 px-4 py-1.5">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute h-full w-full animate-ping rounded-full bg-teal-400 opacity-75" />
+              <span className="relative h-2 w-2 rounded-full bg-teal-400" />
+            </span>
+            <span className="text-xs font-semibold tracking-wider text-teal-300">AVAILABLE FOR FREELANCE</span>
+          </div>
+
+          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <span className="text-teal-400">Dev /</span> Mohammed
+            <span className="block bg-gradient-to-r from-teal-300 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
+              Elmealawey
+            </span>
+          </h1>
+
+          <p className="mt-4 font-mono text-base tracking-wide text-slate-300 sm:text-xl">
+            MERN-STACK <span className="font-semibold text-teal-400">DEVELOPER</span>
+          </p>
+
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base lg:mx-0">
+            Junior frontend developer building web apps with React, Node and MongoDB. Open to junior roles and freelance work.
+          </p>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <a href="#contact" className="group flex items-center gap-2 rounded-full bg-teal-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-teal-500/25 transition hover:-translate-y-0.5 hover:bg-teal-300">
+              HIRE ME
+              <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+            </a>
+            <a href="#portfolio" className="rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-teal-400 hover:text-teal-300">
+              VIEW WORK
+            </a>
+            <button type="button" onClick={() => setShowCVModal(true)} className="flex cursor-pointer items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-slate-300 transition hover:text-teal-300">
+              <FiEye /> View CV
+            </button>
+          </div>
+
+          <div className="mx-auto mt-10 grid max-w-sm grid-cols-3 gap-3 lg:mx-0">
+            {stats.map((stat) => (
+              <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/5 py-3 text-center backdrop-blur">
+                <span className="block text-2xl font-bold text-white sm:text-3xl">{stat.value}</span>
+                <span className="text-xs uppercase tracking-wider text-slate-400">{stat.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex items-center justify-center gap-3 lg:justify-start">
+            <span className="text-xs font-medium tracking-[0.2em] text-slate-500">FOLLOW</span>
+            <span className="h-px w-10 bg-teal-400/60" />
+            {socialLinks.map(({ icon: Icon, href, label }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition hover:-translate-y-1 hover:border-teal-400 hover:bg-teal-400 hover:text-slate-950"
+              >
+                <Icon />
+              </a>
+            ))}
+          </div>
         </div>
+
+        <div className="order-1 lg:order-2">
+          <div className="group relative mx-auto w-full max-w-[260px] sm:max-w-sm">
+            <div className="absolute -inset-3 rotate-3 rounded-[2rem] bg-gradient-to-tr from-teal-400 to-indigo-500 opacity-60 transition duration-500 group-hover:rotate-6" />
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-slate-900">
+              <img src={Me} alt="Mohammed Awaad Elmealawey" className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent" />
+            </div>
+            <div className="absolute -bottom-5 -left-4 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-3 shadow-xl backdrop-blur">
+              <span className="block text-xl font-bold text-teal-400">1+</span>
+              <span className="text-xs text-slate-300">Years Exp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#services" aria-label="Scroll to services" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-xs uppercase tracking-widest text-slate-500 transition hover:text-teal-300 lg:block">
+        Scroll ↓
       </a>
     </section>
   );

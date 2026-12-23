@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { FiHome, FiBriefcase, FiUser, FiGrid, FiMail, FiMenu, FiX } from 'react-icons/fi';
 
+const navItems = [
+    { id: 'home', icon: FiHome, label: 'HOME' },
+    { id: 'services', icon: FiBriefcase, label: 'SERVICES' },
+    { id: 'resume', icon: FiUser, label: 'RESUME' },
+    { id: 'portfolio', icon: FiGrid, label: 'WORK' },
+    { id: 'contact', icon: FiMail, label: 'CONTACT' },
+];
+
 const Sidebar = () => {
     const [toggle, setToggle] = useState(false);
     const [activeSection, setActiveSection] = useState('home');
@@ -9,135 +17,93 @@ const Sidebar = () => {
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 50);
-            
-            const sections = ['home', 'services', 'resume', 'portfolio', 'contact'];
-            const scrollPosition = window.scrollY + 100;
+            const position = window.scrollY + 100;
 
-            for (const section of sections) {
-                const element = document.getElementById(section);
-                if (element) {
-                    const { offsetTop, offsetHeight } = element;
-                    if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-                        setActiveSection(section);
-                        break;
-                    }
+            for (const { id } of navItems) {
+                const el = document.getElementById(id);
+                if (el && position >= el.offsetTop && position < el.offsetTop + el.offsetHeight) {
+                    setActiveSection(id);
+                    break;
                 }
             }
         };
 
-        window.addEventListener('scroll', handleScroll);
+        handleScroll(); // set the right state on page load
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const navItems = [
-        { href: '#home', icon: FiHome, label: 'HOME' },
-        { href: '#services', icon: FiBriefcase, label: 'SERVICES' },
-        { href: '#resume', icon: FiUser, label: 'RESUME' },
-        { href: '#portfolio', icon: FiGrid, label: 'WORK' },
-        { href: '#contact', icon: FiMail, label: 'CONTACT' }
-    ];
-
     return (
-        <>
-            <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-                scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white'
+        <header className="fixed left-0 top-0 z-50 w-full px-3 pt-3 sm:px-6">
+            <div className={`mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border border-white/10 pl-6 pr-2 backdrop-blur-xl transition-all duration-300 ${
+                scrolled || toggle ? 'bg-slate-950/90 shadow-xl shadow-black/30' : 'bg-white/5'
             }`}>
-                <div className="container-custom">
-                    <div className="flex items-center justify-between h-20">
-                        {/* Logo */}
-                        <a href="#home" className="text-2xl font-bold text-teal-600">
-                            MA<span className="text-slate-800">.</span>
-                        </a>
+                <a href="#home" className="text-2xl font-extrabold text-white">
+                    MA<span className="text-teal-400">.</span>
+                </a>
 
-                        {/* Desktop Navigation */}
-                        <nav className="hidden md:block">
-                            <ul className="flex items-center space-x-2">
-                                {navItems.map((item) => {
-                                    const Icon = item.icon;
-                                    return (
-                                        <li key={item.href}>
-                                            <a
-                                                href={item.href}
-                                                className={`relative px-5 py-2 flex items-center gap-2 text-sm font-medium transition-all duration-300 ${
-                                                    activeSection === item.href.substring(1)
-                                                        ? 'text-teal-600'
-                                                        : 'text-slate-600 hover:text-teal-600'
-                                                }`}
-                                            >
-                                                <Icon className="text-lg" />
-                                                <span>{item.label}</span>
-                                                {activeSection === item.href.substring(1) && (
-                                                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-teal-600"></span>
-                                                )}
-                                            </a>
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                        </nav>
+                <nav className="hidden lg:block">
+                    <ul className="flex items-center gap-1">
+                        {navItems.map(({ id, icon: Icon, label }) => (
+                            <li key={id}>
+                                <a
+                                    href={`#${id}`}
+                                    className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wider transition ${
+                                        activeSection === id
+                                            ? 'bg-teal-400/15 text-teal-300'
+                                            : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                                    }`}
+                                >
+                                    <Icon className="text-base" />
+                                    {label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
 
-                        {/* Contact Button */}
-                        <a
-                            href="#contact"
-                            className="hidden md:block px-6 py-2.5 bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition-all duration-300 rounded-lg shadow-md hover:shadow-teal-600/30"
-                        >
-                            LET'S TALK
-                        </a>
+                <a href="#contact" className="hidden rounded-full bg-teal-400 px-6 py-3 text-xs font-bold text-slate-950 transition hover:bg-teal-300 lg:block">
+                    LET'S TALK
+                </a>
 
-                        {/* Mobile Menu Button */}
-                        <button
-                            onClick={() => setToggle(!toggle)}
-                            className="md:hidden w-12 h-12 flex items-center justify-center bg-teal-50 text-teal-600 rounded-lg hover:bg-teal-100 transition-colors duration-300"
-                        >
-                            {toggle ? <FiX size={24} /> : <FiMenu size={24} />}
-                        </button>
-                    </div>
-                </div>
+                <button
+                    type="button"
+                    onClick={() => setToggle(!toggle)}
+                    aria-label={toggle ? 'Close menu' : 'Open menu'}
+                    aria-expanded={toggle}
+                    className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-white/10 text-teal-300 lg:hidden"
+                >
+                    {toggle ? <FiX size={22} /> : <FiMenu size={22} />}
+                </button>
+            </div>
 
-                {/* Mobile Menu */}
-                <div className={`md:hidden absolute top-20 left-0 w-full bg-white border-t border-slate-200 shadow-xl transition-all duration-500 ${
-                    toggle ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-4'
-                }`}>
-                    <div className="container-custom py-6">
-                        <nav>
-                            <ul className="space-y-2">
-                                {navItems.map((item) => {
-                                    const Icon = item.icon;
-                                    return (
-                                        <li key={item.href}>
-                                            <a
-                                                href={item.href}
-                                                onClick={() => setToggle(false)}
-                                                className={`flex items-center gap-4 px-4 py-4 rounded-lg transition-all duration-300 ${
-                                                    activeSection === item.href.substring(1)
-                                                        ? 'bg-teal-50 text-teal-600'
-                                                        : 'text-slate-600 hover:bg-slate-50'
-                                                }`}
-                                            >
-                                                <Icon className="text-xl" />
-                                                <span className="font-medium">{item.label}</span>
-                                            </a>
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                        </nav>
-
-                        {/* Mobile Contact */}
-                        <div className="mt-6 pt-6 border-t border-slate-200">
-                            <a
-                                href="#contact"
-                                onClick={() => setToggle(false)}
-                                className="flex items-center justify-center w-full px-4 py-4 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition-colors duration-300"
-                            >
-                                LET'S TALK
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </header>
-        </>
+            <div className={`mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-6xl overflow-y-auto rounded-3xl border border-white/10 bg-slate-950/95 p-4 shadow-2xl backdrop-blur-xl transition-all duration-300 lg:hidden ${
+                toggle ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-4 opacity-0'
+            }`}>
+                <nav>
+                    <ul className="space-y-1">
+                        {navItems.map(({ id, icon: Icon, label }) => (
+                            <li key={id}>
+                                <a
+                                    href={`#${id}`}
+                                    onClick={() => setToggle(false)}
+                                    className={`flex items-center gap-4 rounded-2xl px-4 py-3 text-sm font-semibold tracking-wider transition ${
+                                        activeSection === id ? 'bg-teal-400/15 text-teal-300' : 'text-slate-300 hover:bg-white/5'
+                                    }`}
+                                >
+                                    <Icon className="text-lg" />
+                                    {label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+                <a href="#contact" onClick={() => setToggle(false)} className="mt-4 flex justify-center rounded-full bg-teal-400 py-3 text-sm font-bold text-slate-950">
+                    LET'S TALK
+                </a>
+            </div>
+        </header>
     );
-}
+};
 
 export default Sidebar;
